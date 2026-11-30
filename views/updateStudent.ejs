@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+  <body>
+    <main class="page form-page">
+      <h1><%= title %></h1>
+      <form class="student-form" action="/students/<%= student._id %>/update" method="post">
+        <label for="studentNumber">Student Number</label>
+        <input id="studentNumber" name="studentNumber" type="text" value="<%= student.studentNumber %>" required>
+
+        <label for="firstName">First Name</label>
+        <input id="firstName" name="firstName" type="text" value="<%= student.firstName %>" required>
+
+        <label for="lastName">Last Name</label>
+        <input id="lastName" name="lastName" type="text" value="<%= student.lastName %>" required>
+
+        <label for="age">Age</label>
+        <input id="age" name="age" type="number" min="15" value="<%= student.age == null ? '' : student.age %>">
+
+        <label for="course">Course</label>
+        <input id="course" name="course" type="text" value="<%= student.course %>" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="<%= student.email || '' %>">
+
+        <div class="form-actions">
+          <button class="button button-edit" type="submit">Save Changes</button>
+          <a class="button button-secondary" href="/students">Cancel</a>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

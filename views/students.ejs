@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+  <body>
+    <main class="page">
+      <h1><%= title %></h1>
+      <p><a class="button button-edit" href="/students/create">Add Student</a></p>
+      <% if (students.length === 0) { %>
+        <p class="empty-state">No students found.</p>
+      <% } else { %>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student Number</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Age</th>
+                <th>Course</th>
+                <th>Email</th>
+                <th class="actions-heading">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% students.forEach(function(student) { %>
+                <tr>
+                  <td><%= student.studentNumber %></td>
+                  <td><%= student.firstName %></td>
+                  <td><%= student.lastName || 'Not set' %></td>
+                  <td><%= student.age == null ? '' : student.age %></td>
+                  <td><%= student.course %></td>
+                  <td><%= student.email || '' %></td>
+                  <td class="actions">
+                    <a class="button button-edit" href="/students/<%= student._id %>/edit">Update</a>
+                    <form action="/students/<%= student._id %>/delete" method="post" onsubmit="return confirm('Delete this student?');">
+                      <button class="button button-delete" type="submit">Delete</button>
+                    </form>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </main>
+  </body>
+</html>
